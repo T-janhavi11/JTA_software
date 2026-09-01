@@ -1,0 +1,234 @@
+@import "tailwindcss";
+
+:root {
+  /* fixed brand constants — do not swap with theme */
+  --obsidian: #151820;
+  --obsidian-raised: #1c202b;
+  --emerald: #008f78;
+  --emerald-soft: rgba(0, 143, 120, 0.28);
+  --ivory: #f4f0e7;
+  --ivory-dim: rgba(244, 240, 231, 0.64);
+  --orange: #f47a2a;
+
+  /* theme-aware semantic roles — light is the default */
+  --surface: #f4f0e7;
+  --surface-raised: #ece4d3;
+  --ink: #151820;
+  --surface-inverse: #151820;
+  --ink-inverse: #f4f0e7;
+  --grid-line: rgba(21, 24, 32, 0.07);
+
+  --font-heading: var(--font-montserrat);
+  --font-body: var(--font-montserrat);
+  --font-mono: var(--font-jetbrains);
+}
+
+:root[data-theme="dark"] {
+  --surface: #151820;
+  --surface-raised: #1c202b;
+  --ink: #f4f0e7;
+  --surface-inverse: #f4f0e7;
+  --ink-inverse: #151820;
+  --grid-line: rgba(244, 240, 231, 0.05);
+}
+
+@theme inline {
+  --color-obsidian: var(--obsidian);
+  --color-obsidian-raised: var(--obsidian-raised);
+  --color-emerald: var(--emerald);
+  --color-ivory: var(--ivory);
+  --color-orange: var(--orange);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-ink: var(--ink);
+  --color-surface-inverse: var(--surface-inverse);
+  --color-ink-inverse: var(--ink-inverse);
+  --font-heading: var(--font-heading);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--surface);
+}
+
+section[id] {
+  scroll-margin-top: 88px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-body), "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading), sans-serif;
+  letter-spacing: -0.01em;
+}
+
+:root:not([data-theme="dark"]) h1,
+:root:not([data-theme="dark"]) h2 {
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background: var(--emerald);
+  color: var(--ivory);
+}
+
+/* ---------- light-theme-only heading polish ---------- */
+.heading-accent {
+  display: none;
+  width: 30px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--emerald);
+}
+
+:root:not([data-theme="dark"]) .heading-accent {
+  display: block;
+}
+
+.hero-accent {
+  color: inherit;
+}
+
+:root:not([data-theme="dark"]) .hero-accent {
+  color: var(--emerald);
+}
+
+/* ---------- custom cursor ---------- */
+html.has-custom-cursor,
+html.has-custom-cursor * {
+  cursor: none !important;
+}
+
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  margin-left: -4.5px;
+  margin-top: -4.5px;
+  border-radius: 999px;
+  background: var(--orange);
+  pointer-events: none;
+  z-index: 9999;
+  will-change: transform;
+}
+
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  margin-left: -20px;
+  margin-top: -20px;
+  border-radius: 999px;
+  border: 1px solid var(--orange);
+  pointer-events: none;
+  z-index: 9998;
+  will-change: transform;
+  opacity: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cursor-label {
+  font-family: var(--font-mono), monospace;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: var(--orange);
+  white-space: nowrap;
+}
+
+/* ---------- technical grid backdrop ---------- */
+.grid-backdrop {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, black 40%, transparent 90%);
+  pointer-events: none;
+}
+
+.noise-veil {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(0, 143, 120, 0.1), transparent 65%);
+  pointer-events: none;
+}
+
+/* ---------- shared utility bits ---------- */
+.mono-label {
+  font-family: var(--font-mono), monospace;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+.section-num {
+  font-family: var(--font-mono), monospace;
+  color: var(--emerald);
+  letter-spacing: 0.12em;
+}
+
+.emerald-line {
+  background: linear-gradient(to right, transparent, var(--emerald), transparent);
+  height: 1px;
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* thin scroll progress line */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: var(--emerald);
+  z-index: 9990;
+  transform-origin: left;
+}
+
+#scroll-progress-node {
+  position: fixed;
+  top: -3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--orange);
+  box-shadow: 0 0 8px rgba(244, 122, 42, 0.7);
+  z-index: 9991;
+}
+
+@media (max-width: 767px) {
+  #scroll-progress,
+  #scroll-progress-node {
+    display: none;
+  }
+}
