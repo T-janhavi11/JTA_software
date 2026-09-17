@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { BOOKING_URL, CONTACT_EMAIL, LINKEDIN_URL } from "@/lib/constants";
+import { ABOUT_PATH, BOOKING_URL, CONTACT_EMAIL, JTA_LOCATIONS, LINKEDIN_URL } from "@/lib/constants";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -8,7 +8,7 @@ export default function Footer() {
   return (
     <footer className="relative border-t border-emerald/10 bg-surface">
       <div className="mx-auto max-w-7xl px-5 md:px-8 py-14 flex flex-col gap-10">
-        <div className="grid grid-cols-1 md:grid-cols-[1.3fr_1fr_1fr_1fr] gap-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1.35fr_1fr] gap-10">
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-2">
               <Image src="/jta-icon-128.png" alt="JTA Software" width={26} height={19} className="h-5 w-auto" />
@@ -19,13 +19,16 @@ export default function Footer() {
 
           <div className="flex flex-col gap-3">
             <span className="mono-label text-[10px] text-ink/35">MENU</span>
-            <Link href="#services" className="text-sm text-ink/60 hover:text-ink transition-colors focus-ring w-fit">
+            <Link href={ABOUT_PATH} className="text-sm text-ink/60 hover:text-ink transition-colors focus-ring w-fit">
+              About
+            </Link>
+            <Link href="/#services" className="text-sm text-ink/60 hover:text-ink transition-colors focus-ring w-fit">
               Services
             </Link>
-            <Link href="#work" className="text-sm text-ink/60 hover:text-ink transition-colors focus-ring w-fit">
+            <Link href="/#work" className="text-sm text-ink/60 hover:text-ink transition-colors focus-ring w-fit">
               Work
             </Link>
-            <a href={BOOKING_URL} className="text-sm text-ink/60 hover:text-ink transition-colors focus-ring w-fit">
+            <a href={BOOKING_URL.startsWith("#") ? `/${BOOKING_URL}` : BOOKING_URL} className="text-sm text-ink/60 hover:text-ink transition-colors focus-ring w-fit">
               Book a Consultation
             </a>
           </div>
@@ -43,6 +46,23 @@ export default function Footer() {
             >
               LinkedIn
             </a>
+          </div>
+
+          <div className="flex flex-col gap-3">
+            <span className="mono-label text-[10px] text-ink/35">OUR LOCATIONS</span>
+            {JTA_LOCATIONS.map((place) => (
+              <div key={place.key} className="flex flex-col gap-1">
+                <span className="text-sm text-ink/70">
+                  {place.city}
+                  {place.hq ? " (HQ)" : ""}
+                </span>
+                {"addressLines" in place && place.addressLines ? (
+                  <span className="text-xs font-light text-ink/45 leading-relaxed">{place.addressLines.join(", ")}</span>
+                ) : (
+                  <span className="text-xs font-light text-ink/45">{place.country}</span>
+                )}
+              </div>
+            ))}
           </div>
 
           <div className="flex flex-col gap-3">

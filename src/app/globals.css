@@ -11,8 +11,8 @@
   --orange: #f47a2a;
 
   /* theme-aware semantic roles — light is the default */
-  --surface: #f4f0e7;
-  --surface-raised: #ece4d3;
+  --surface: #ffffff;
+  --surface-raised: #f4f0e7;
   --ink: #151820;
   --surface-inverse: #151820;
   --ink-inverse: #f4f0e7;
@@ -27,7 +27,7 @@
   --surface: #151820;
   --surface-raised: #1c202b;
   --ink: #f4f0e7;
-  --surface-inverse: #f4f0e7;
+  --surface-inverse: #ffffff;
   --ink-inverse: #151820;
   --grid-line: rgba(244, 240, 231, 0.05);
 }
@@ -160,23 +160,24 @@ html.has-custom-cursor * {
   white-space: nowrap;
 }
 
-/* ---------- technical grid backdrop ---------- */
-.grid-backdrop {
-  position: absolute;
+/* ---------- page atmosphere (emerald side shade) ---------- */
+.page-emerald-shade {
+  position: fixed;
   inset: 0;
-  background-image:
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, black 40%, transparent 90%);
   pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 38% 90% at 0% 45%, rgba(0, 143, 120, 0.32), transparent 72%),
+    radial-gradient(ellipse 36% 90% at 100% 55%, rgba(0, 143, 120, 0.26), transparent 74%);
 }
 
-.noise-veil {
+.menu-emerald-shade {
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(0, 143, 120, 0.1), transparent 65%);
   pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 50% at 0% 40%, rgba(0, 143, 120, 0.12), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 100% 0%, rgba(0, 143, 120, 0.08), transparent 65%);
 }
 
 /* ---------- shared utility bits ---------- */
@@ -202,6 +203,27 @@ html.has-custom-cursor * {
   outline: 2px solid var(--orange);
   outline-offset: 4px;
   border-radius: 2px;
+}
+
+@keyframes jta-marker-pulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0.55);
+    opacity: 0.4;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.65);
+    opacity: 0;
+  }
+}
+
+.map-marker-pulse {
+  animation: jta-marker-pulse 2.9s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-marker-pulse {
+    animation: none;
+  }
 }
 
 /* thin scroll progress line */

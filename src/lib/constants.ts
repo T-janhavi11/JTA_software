@@ -4,10 +4,61 @@
 // section if these are left as "#consultation".
 export const BOOKING_URL = "#consultation";
 export const LEXAVANT_URL = BOOKING_URL;
-export const CONTACT_EMAIL = "ja.talhar@lexavant.com";
+export const CONTACT_EMAIL = "director@jtasoftware.ai";
 export const LINKEDIN_URL = "#";
 
+export const JTA_LOCATIONS = [
+  {
+    key: "mumbai",
+    city: "Mumbai",
+    country: "India",
+    hq: true,
+    note: "Headquarters",
+    addressLines: ["Marine Chambers", "Office No. 306", "New Marine Lines", "Mumbai – 400020, India"],
+    lat: 19.076,
+    lon: 72.8777,
+    ariaLabel: "Mumbai, India, JTA Software Headquarters",
+    tooltipAlign: "bottom" as const,
+    pulseDelay: "0s",
+    hitNudgeX: 0,
+  },
+  {
+    key: "london",
+    city: "London",
+    country: "United Kingdom",
+    hq: false,
+    lat: 51.5074,
+    lon: -0.1278,
+    ariaLabel: "London, United Kingdom",
+    tooltipAlign: "left" as const,
+    pulseDelay: "0.85s",
+    hitNudgeX: -28,
+  },
+  {
+    key: "stuttgart",
+    city: "Stuttgart",
+    country: "Germany",
+    hq: false,
+    lat: 48.7758,
+    lon: 9.1829,
+    ariaLabel: "Stuttgart, Germany",
+    tooltipAlign: "right" as const,
+    pulseDelay: "1.7s",
+    hitNudgeX: 28,
+  },
+] as const;
+
+export const MAP_VIEW = { width: 1000, height: 500 } as const;
+
+export function mapPoint(lon: number, lat: number) {
+  return {
+    x: ((lon + 180) / 360) * MAP_VIEW.width,
+    y: ((90 - lat) / 180) * MAP_VIEW.height,
+  };
+}
+
 export const NAV_LINKS = [
+  { label: "About", href: "/aboutus" },
   { label: "Services", href: "#services" },
   { label: "Solutions", href: "#solutions" },
   { label: "Work", href: "#work" },
@@ -41,6 +92,24 @@ export const ROTATING_LINES = [
   "Automate an operation.",
   "Build an AI product.",
   "Connect your business systems.",
+] as const;
+
+export const HERO_TAGLINES = [
+  {
+    key: "jta",
+    lines: [[{ text: "JUST THINK ", accent: false }, { text: "AHEAD", accent: true }]],
+  },
+  {
+    key: "simple",
+    lines: [
+      [{ text: "Simple when it should be.", accent: false }],
+      [{ text: "Powerful when it needs to be.", accent: true }],
+    ],
+  },
+  {
+    key: "problem",
+    lines: [[{ text: "The problem is yours, ", accent: false }, { text: "solution is ours.", accent: true }]],
+  },
 ] as const;
 
 export const SPECTRUM_STAGES = [
@@ -206,33 +275,6 @@ export const INDUSTRIES = [
   "Established businesses modernising their systems",
 ] as const;
 
-export const PROJECTS = [
-  {
-    key: "aftersight",
-    name: "Aftersight",
-    description:
-      "An image-first search system that makes photo libraries searchable by meaning, visible text and metadata — not only filenames.",
-    href: "https://hiteshgoyal.me/projects/?slug=media-search-engine",
-    tags: ["Computer Vision", "Semantic Search", "Multimodal"],
-  },
-  {
-    key: "flodoro",
-    name: "Flodoro",
-    description:
-      "A refined local-first productivity workspace combining timers, tasks, history and personal music without requiring an account or backend.",
-    href: "https://hiteshgoyal.me/flodoro/",
-    tags: ["Web Application", "Local-first", "Product Design"],
-  },
-  {
-    key: "lazyresume",
-    name: "LazyResume",
-    description:
-      "A document-intelligence workflow that converts an existing resume into structured information and regenerates consistent, reusable output.",
-    href: "https://hiteshgoyal.me/projects/?slug=lazy-resume",
-    tags: ["Document Intelligence", "AI Pipeline"],
-  },
-] as const;
-
 export const CLIENT_EXAMPLES = [
   {
     key: "lexavant",
@@ -240,6 +282,14 @@ export const CLIENT_EXAMPLES = [
     category: "BRANDING / WEB DEVELOPMENT",
     description:
       "Brand identity and web development designed to give a professional-services business a clear, credible and contemporary digital presence.",
+    problem:
+      "Lexavant needed a digital presence that matched the standard of its advisory work. The existing materials felt generic and did not give prospective clients a clear reason to trust the firm online.",
+    solution:
+      "We designed a new brand system and built a focused website — positioning, visual identity, and a site structured around services, credibility and enquiry.",
+    result:
+      "A live brand and website that presents Lexavant as a contemporary professional-services practice, with a single place for the firm to send inbound interest.",
+    impact:
+      "Clearer first impression for prospective clients, and internal materials that now follow one identity instead of improvised decks and pages.",
     cta: "View the Project",
     href: LEXAVANT_URL,
   },
@@ -249,6 +299,14 @@ export const CLIENT_EXAMPLES = [
     category: "FINANCE / ACCOUNTING AUTOMATION",
     description:
       "A private operational system created to automate financial-data and accounting workflows and reduce dependence on repetitive manual processing.",
+    problem:
+      "Finance and accounting teams were assembling financial reports by hand from spreadsheets and source data — slow, repetitive, and easy to get inconsistent from cycle to cycle.",
+    solution:
+      "We built a private operational system that takes in the financial data, applies the required checks, and generates the reports automatically.",
+    result:
+      "Recurring financial reports are produced by the system instead of being rebuilt manually each cycle.",
+    impact:
+      "Less time spent compiling figures; the team reviews and acts on reports rather than assembling them.",
     cta: "Discuss a Private Automation",
     href: BOOKING_URL,
   },
@@ -279,12 +337,48 @@ export const WAYS_TO_WORK = [
 ] as const;
 
 export const PROCESS_STEPS = [
-  { number: "01", title: "Consult", description: "Understand the business need and intended outcome." },
-  { number: "02", title: "Define", description: "Agree on scope, timeline, responsibilities and cost." },
-  { number: "03", title: "Design", description: "Plan the experience, workflow and technical approach." },
-  { number: "04", title: "Build", description: "Develop, integrate and test the solution." },
-  { number: "05", title: "Launch", description: "Deploy, document and support it after release." },
+  {
+    number: "01",
+    title: "Consult",
+    duration: "30 minutes",
+    description: "Understand the business problem, users, constraints and intended outcome.",
+  },
+  {
+    number: "02",
+    title: "Define",
+    duration: "1–3 business days",
+    description: "Confirm scope, deliverables, responsibilities, price and delivery plan.",
+  },
+  {
+    number: "03",
+    title: "Design",
+    duration: "2–7 business days",
+    description: "Plan the interface, workflow, data requirements and technical architecture.",
+  },
+  {
+    number: "04",
+    title: "Build & Test",
+    duration: "Depends on project type",
+    description: "Develop, integrate, validate and refine the solution.",
+  },
+  {
+    number: "05",
+    title: "Launch",
+    duration: "1–5 business days",
+    description: "Deploy, document, hand over and establish post-launch support.",
+  },
 ] as const;
+
+export const PROJECT_RANGES = [
+  { label: "Landing page", range: "3–5 working days" },
+  { label: "Business website", range: "1–3 weeks" },
+  { label: "Automation workflow", range: "2–6 weeks" },
+  { label: "Custom web application", range: "4–10 weeks" },
+  { label: "AI or data system", range: "6–12+ weeks" },
+] as const;
+
+export const PROJECT_RANGE_DISCLAIMER =
+  "Indicative timelines only. Actual delivery time may vary with project size, integrations, data readiness and feedback cycles.";
 
 export const PROJECT_TYPES = [
   "Website",
@@ -304,3 +398,81 @@ export const BUDGET_RANGES = [
   "$30,000+",
   "Not sure yet",
 ] as const;
+
+export const ABOUT_PATH = "/aboutus";
+
+export const ABOUT = {
+  heading: [
+    { text: "JUST THINK ", accent: false },
+    { text: "AHEAD.", accent: true },
+  ],
+  intro:
+    "JTA Software is an AI, automation and software-development company building practical digital products, from focused websites and web applications to AI systems, data workflows and business automation. We begin with the business problem, choose the simplest effective architecture and build with room to scale.",
+  principles: [
+    {
+      title: "Clarity before complexity",
+      copy: "We recommend the simplest solution capable of producing the required result.",
+    },
+    {
+      title: "End-to-end ownership",
+      copy: "We connect strategy, design, development, deployment and continued improvement.",
+    },
+    {
+      title: "Research-led engineering",
+      copy: "Our work draws on experience across applied AI, data science, signal processing, optimisation and production software.",
+    },
+    {
+      title: "Built for continued use",
+      copy: "Solutions are designed to remain understandable, maintainable and expandable after launch.",
+    },
+  ],
+  whatWeDo: {
+    eyebrow: "02 / WHAT WE DO",
+    title: "We turn business problems into working technology.",
+    lead: "JTA Software helps businesses replace fragmented tools, repetitive manual work and disconnected data with technology designed around how they actually operate. We begin by understanding the problem, then build the simplest effective solution, whether that is a focused website, a custom application, an automated workflow or an AI-powered system.",
+    body: "Our work covers the full journey from strategy and design to development, integration, deployment and continued improvement.",
+    items: [
+      {
+        title: "Build a stronger digital presence",
+        copy: "We create brands, websites and digital experiences that help businesses launch, modernise and communicate with greater clarity.",
+      },
+      {
+        title: "Automate repetitive workflows",
+        copy: "We convert time-consuming processes, spreadsheets and manual hand-offs into dependable automated systems.",
+      },
+      {
+        title: "Develop custom software",
+        copy: "We build web applications, internal tools, dashboards and client platforms around specific operational requirements.",
+      },
+      {
+        title: "Apply AI where it creates real value",
+        copy: "We integrate AI into document processing, business data, manufacturing workflows, retrieval systems and decision-support tools.",
+      },
+      {
+        title: "Connect and support systems",
+        copy: "We bring together data, software and cloud services, then maintain and improve the solution as the business grows.",
+      },
+    ],
+    close:
+      "From a simple website to a connected AI system, the goal remains the same: practical technology that saves time, reduces unnecessary work and helps people make better decisions.",
+  },
+  founder: {
+    eyebrow: "03 / FOUNDER",
+    title: "Meet the Founder",
+    name: "Janhavi Ajay Talhar",
+    role: "Founder, JTA Software",
+    photo: "/janhavi-talhar.jpg",
+    alt: "Janhavi Ajay Talhar, Founder of JTA Software",
+    bio: [
+      "Janhavi Ajay Talhar founded JTA Software after completing her MSc in Data Analytics and Decision Science at RWTH Aachen University, Germany. The company began with a simple question: if AI can remove repetitive manual work, why should businesses wait to use it?",
+      "We bring experience spanning machine-learning research at the National University of Singapore, applied AI and end-to-end engineering workflows at Porsche Engineering, and AI integration for manufacturing and industrial operations. Through JTA Software, we bring this research and industry experience together to build practical automation, intelligent workflows and software that help organisations work more efficiently.",
+    ],
+    statement:
+      "AI is already changing how work gets done. JTA Software exists to help businesses join that change with solutions that are practical, useful and built around real problems.",
+  },
+  locations: {
+    eyebrow: "04 / OUR LOCATIONS",
+    title: "Connected across three cities.",
+    copy: "JTA Software operates across India, the United Kingdom and Germany, combining local understanding with an international approach to technology.",
+  },
+} as const;

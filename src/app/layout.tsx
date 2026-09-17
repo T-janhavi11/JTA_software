@@ -6,6 +6,9 @@ import ScrollProgress from "@/components/ScrollProgress";
 import MotionProvider from "@/components/MotionProvider";
 import ThemeScript from "@/components/ThemeScript";
 import ThemeToggle from "@/components/ThemeToggle";
+import PageAtmosphere from "@/components/PageAtmosphere";
+import Nav from "@/components/Nav";
+import Footer from "@/components/Footer";
 
 const montserrat = Montserrat({
   variable: "--font-montserrat",
@@ -60,7 +63,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport = {
-  themeColor: "#f4f0e7",
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -69,10 +72,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col bg-surface text-ink">
         <ThemeScript />
         <MotionProvider>
-          <ScrollProgress />
-          <CustomCursor />
-          <ThemeToggle />
-          {children}
+          <PageAtmosphere />
+          <div className="relative z-10 flex min-h-full flex-1 flex-col">
+            <ScrollProgress />
+            <CustomCursor />
+            <ThemeToggle />
+            <Nav />
+            {children}
+            <Footer />
+          </div>
         </MotionProvider>
       </body>
     </html>
