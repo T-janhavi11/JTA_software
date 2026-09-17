@@ -4,9 +4,6 @@ import Services from "@/components/Services";
 import UseCaseExplorer from "@/components/UseCaseExplorer";
 import WhoWeBuildFor from "@/components/WhoWeBuildFor";
 import SelectedProof from "@/components/SelectedProof";
-import WaysToWork from "@/components/WaysToWork";
-import Process from "@/components/Process";
-import Experience from "@/components/Experience";
 import FinalConsultation from "@/components/FinalConsultation";
 
 export default function Home() {
@@ -18,9 +15,6 @@ export default function Home() {
       <UseCaseExplorer />
       <WhoWeBuildFor />
       <SelectedProof />
-      <WaysToWork />
-      <Process />
-      <Experience />
       <FinalConsultation />
     </main>
   );

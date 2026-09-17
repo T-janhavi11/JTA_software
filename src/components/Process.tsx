@@ -8,7 +8,7 @@ export default function Process() {
   return (
     <section id="process" className="relative py-24 md:py-32 border-t border-emerald/10">
       <div className="mx-auto max-w-7xl px-5 md:px-8 flex flex-col gap-14">
-        <SectionHeading eyebrow="07 / PROCESS" title="Clear from first conversation to launch." />
+        <SectionHeading eyebrow="03 / PROCESS" title="Clear from first conversation to launch." />
 
         <div className="relative">
           <div className="hidden md:block absolute top-[15px] left-[5%] right-[5%] h-px bg-emerald/15">

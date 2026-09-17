@@ -205,6 +205,32 @@ html.has-custom-cursor * {
   border-radius: 2px;
 }
 
+.paper-fold {
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+  background: linear-gradient(
+    225deg,
+    var(--surface) 0 calc(50% - 0.7px),
+    rgba(0, 143, 120, 0.55) calc(50% - 0.7px) calc(50% + 0.7px),
+    rgba(0, 143, 120, 0.16) calc(50% + 0.7px) 100%
+  );
+}
+
+.paper-card {
+  background: #ffffff;
+  border: 1px solid rgba(0, 143, 120, 0.38);
+  box-shadow: 0 8px 20px rgba(0, 143, 120, 0.08);
+  transition: box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.paper-card:hover {
+  box-shadow: 0 16px 28px rgba(0, 143, 120, 0.16);
+}
+
 @keyframes jta-marker-pulse {
   0% {
     transform: translate(-50%, -50%) scale(0.55);

@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { ABOUT_PATH, BOOKING_URL, NAV_LINKS, SECTION_IDS } from "@/lib/constants";
+import { BOOKING_URL, NAV_LINKS, SECTION_IDS } from "@/lib/constants";
 import MagneticButton from "./MagneticButton";
 
 function resolveHref(href: string, pathname: string) {
@@ -15,8 +15,9 @@ function resolveHref(href: string, pathname: string) {
 
 export default function Nav() {
   const pathname = usePathname();
-  const onAbout = pathname === ABOUT_PATH;
-  const [activeId, setActiveId] = useState<string>(onAbout ? "about" : "hero");
+  const standaloneHref = NAV_LINKS.find((link) => link.href === pathname)?.href;
+  const onStandalone = Boolean(standaloneHref);
+  const [activeId, setActiveId] = useState<string>(onStandalone ? "page" : "hero");
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const linkRefs = useRef<Map<string, HTMLAnchorElement>>(new Map());
@@ -35,8 +36,8 @@ export default function Nav() {
   }, []);
 
   useEffect(() => {
-    if (onAbout) {
-      setActiveId("about");
+    if (onStandalone) {
+      setActiveId("page");
       return;
     }
 
@@ -58,10 +59,10 @@ export default function Nav() {
     });
 
     return () => observer.disconnect();
-  }, [onAbout]);
+  }, [onStandalone]);
 
   useEffect(() => {
-    const activeHref = onAbout ? ABOUT_PATH : `#${activeId}`;
+    const activeHref = standaloneHref ?? `#${activeId}`;
     const activeLink = linkRefs.current.get(activeHref);
     const rail = railRef.current;
     if (activeLink && rail) {
@@ -75,7 +76,7 @@ export default function Nav() {
     } else {
       setIndicator((prev) => ({ ...prev, visible: false }));
     }
-  }, [activeId, onAbout]);
+  }, [activeId, standaloneHref]);
 
   const bookingHref = BOOKING_URL.startsWith("#") && pathname !== "/" ? `/${BOOKING_URL}` : BOOKING_URL;
 

@@ -59,11 +59,11 @@ export function mapPoint(lon: number, lat: number) {
 
 export const NAV_LINKS = [
   { label: "About", href: "/aboutus" },
+  { label: "Research", href: "/research" },
   { label: "Services", href: "#services" },
   { label: "Solutions", href: "#solutions" },
   { label: "Work", href: "#work" },
-  { label: "Process", href: "#process" },
-  { label: "Ways to Work", href: "#ways-to-work" },
+  { label: "Progress", href: "/progress" },
 ] as const;
 
 export const SECTION_IDS = [
@@ -73,9 +73,6 @@ export const SECTION_IDS = [
   "solutions",
   "who-we-build-for",
   "work",
-  "ways-to-work",
-  "process",
-  "experience",
   "consultation",
 ] as const;
 
@@ -400,6 +397,47 @@ export const BUDGET_RANGES = [
 ] as const;
 
 export const ABOUT_PATH = "/aboutus";
+export const RESEARCH_PATH = "/research";
+export const PROGRESS_PATH = "/progress";
+
+export const PROGRESS = {
+  eyebrow: "01 / HOW WE WORK",
+  heading: [{ text: "From a business problem to software that works.", accent: false }],
+  intro:
+    "We turn ideas, bottlenecks and manual workflows into practical digital products. Every engagement begins with clarity, moves through a structured build process, and ends with a solution your team can confidently use.",
+  steps: [
+    { key: "discover", label: "Discover" },
+    { key: "define", label: "Define" },
+    { key: "build", label: "Build" },
+    { key: "launch", label: "Launch" },
+  ],
+  experience: {
+    eyebrow: "04 / EXPERIENCE BEHIND JTA",
+    title: "Research depth. Industry experience. Practical execution.",
+    intro:
+      "JTA Software is shaped by experience across applied AI, industrial engineering, research and cloud-based data systems.",
+    cards: [
+      {
+        key: "industrial-ai",
+        label: "Industrial AI",
+        org: "Porsche Engineering",
+        copy: "Applied machine learning, acoustic modelling and workflow development within real-world engineering constraints.",
+      },
+      {
+        key: "research",
+        label: "Research & Data Science",
+        org: "RWTH Aachen University and NUS",
+        copy: "Research experience across AI, time-series analysis, computer vision, signal processing and data-driven systems, supported by multiple publications.",
+      },
+      {
+        key: "cloud",
+        label: "Certified Cloud Expertise",
+        org: "Microsoft Certified: Azure Data Scientist Associate",
+        copy: "Validated expertise in building, training and deploying machine-learning solutions using Microsoft Azure.",
+      },
+    ],
+  },
+} as const;
 
 export const ABOUT = {
   heading: [
@@ -475,4 +513,74 @@ export const ABOUT = {
     title: "Connected across three cities.",
     copy: "JTA Software operates across India, the United Kingdom and Germany, combining local understanding with an international approach to technology.",
   },
+} as const;
+
+export const RESEARCH = {
+  eyebrow: "01 / RESEARCH",
+  heading: [{ text: "Research", accent: false }],
+  intro:
+    "Applied research shapes how we approach practical technology problems. Explore selected work by JTA Software’s founder across forecasting, geospatial intelligence, optimisation, cybersecurity and machine learning.",
+  byline: "Publications by Janhavi Ajay Talhar, founder of JTA Software. These are independent academic papers, not company publications.",
+  papers: [
+    {
+      key: "precipitation-forecasting",
+      title: "Time Series Analysis and Forecasting of Precipitation (Rainfall) Data",
+      venue: "ECS Transactions",
+      year: 2022,
+      description:
+        "A comparative forecasting study using statistical analysis, SARIMAX and LSTM-based deep learning for precipitation data.",
+      tags: ["Time Series", "Forecasting", "LSTM", "Climate Data"],
+      href: "https://doi.org/10.1149/10701.1271ecst",
+    },
+    {
+      key: "chlorophyll-oceans",
+      title: "Mining of Heterogeneous Time Series Information for Predicting Chlorophyll Accumulation in Oceans",
+      venue: "Sustainable Computing: Informatics and Systems",
+      year: 2024,
+      description:
+        "Machine-learning analysis of heterogeneous temporal and geospatial information for predicting chlorophyll accumulation from ocean and satellite-derived data.",
+      tags: ["Geospatial AI", "Remote Sensing", "Time Series", "Machine Learning"],
+      href: "https://doi.org/10.1016/j.suscom.2024.100980",
+    },
+    {
+      key: "pandemic-travel",
+      title: "A Novel Method to Optimize Travel in Times of Pandemic Situations Similar to COVID",
+      venue: "ISSRD International Conference Proceedings",
+      year: 2022,
+      description:
+        "An optimisation approach for identifying travel routes with a lower threat index using pandemic indicators such as active cases, vaccination levels and deaths.",
+      tags: ["Optimisation", "Routing", "Machine Learning", "Decision Support"],
+      href: "https://digitalxplore.org/proceeding.php?pid=1230",
+    },
+    {
+      key: "vit-security",
+      title: "Information Security Analysis of VIT Vellore University",
+      venue: "International Journal of Scientific Engineering and Applied Science",
+      year: 2022,
+      description:
+        "A university-level information-security audit examining network security, organisational practices and areas for risk reduction.",
+      tags: ["Cybersecurity", "Security Audit", "Risk Analysis", "NIST"],
+      href: "https://ijseas.com/issue-archive-2/volume-8/issue5/",
+    },
+    {
+      key: "car-transportation",
+      title: "Car Transportation System Using Machine Learning",
+      venue: "International Journal of All Research Education & Scientific Methods",
+      year: 2023,
+      description:
+        "A machine-learning study of employee transportation preferences and the variables that influence whether commuters choose a car.",
+      tags: ["Machine Learning", "Classification", "Mobility", "Predictive Analytics"],
+      href: "https://www.ijaresm.com/car-transportation-system-using-machine-learning",
+    },
+    {
+      key: "maharashtra-crops",
+      title: "Advanced Intelligent Systems for Quantitative Analysis of Crop Production and Efficiency in Maharashtra",
+      venue: "FMDB Transactions on Sustainable Computing Systems",
+      year: 2024,
+      description:
+        "A quantitative study of crop production, temperature fluctuations and agricultural efficiency across Maharashtra.",
+      tags: ["Agricultural AI", "Climate Analytics", "Data Visualisation", "Sustainability"],
+      href: "https://doi.org/10.69888/FTSCS.2024.000192",
+    },
+  ],
 } as const;

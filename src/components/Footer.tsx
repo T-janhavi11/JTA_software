@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ABOUT_PATH, BOOKING_URL, CONTACT_EMAIL, JTA_LOCATIONS, LINKEDIN_URL } from "@/lib/constants";
+import { ABOUT_PATH, BOOKING_URL, CONTACT_EMAIL, JTA_LOCATIONS, LINKEDIN_URL, PROGRESS_PATH, RESEARCH_PATH } from "@/lib/constants";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -22,11 +22,17 @@ export default function Footer() {
             <Link href={ABOUT_PATH} className="text-sm text-ink/60 hover:text-ink transition-colors focus-ring w-fit">
               About
             </Link>
+            <Link href={RESEARCH_PATH} className="text-sm text-ink/60 hover:text-ink transition-colors focus-ring w-fit">
+              Research
+            </Link>
             <Link href="/#services" className="text-sm text-ink/60 hover:text-ink transition-colors focus-ring w-fit">
               Services
             </Link>
             <Link href="/#work" className="text-sm text-ink/60 hover:text-ink transition-colors focus-ring w-fit">
               Work
+            </Link>
+            <Link href={PROGRESS_PATH} className="text-sm text-ink/60 hover:text-ink transition-colors focus-ring w-fit">
+              Progress
             </Link>
             <a href={BOOKING_URL.startsWith("#") ? `/${BOOKING_URL}` : BOOKING_URL} className="text-sm text-ink/60 hover:text-ink transition-colors focus-ring w-fit">
               Book a Consultation
