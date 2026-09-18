@@ -29,7 +29,7 @@ export default function Services() {
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.5 }}
                 className={`relative overflow-hidden rounded-2xl border transition-colors duration-300 ${
-                  isOpen ? "border-emerald/50 bg-surface-raised" : "border-emerald/12 bg-surface-raised/40"
+                  isOpen ? "border-emerald/50 raised-panel" : "border-emerald/12 raised-panel raised-panel-40"
                 }`}
               >
                 <Glyph

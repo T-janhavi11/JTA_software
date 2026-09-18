@@ -3,6 +3,8 @@
 import { useRef } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 import Link from "next/link";
+import { isCalendlyUrl, openCalendly } from "@/lib/calendly";
+import { hasFunctionalConsent, requestCalendlyConsent } from "@/lib/consent";
 
 type Props = {
   href: string;
@@ -11,6 +13,7 @@ type Props = {
   cursorLabel?: string;
   className?: string;
   external?: boolean;
+  onClick?: React.MouseEventHandler<HTMLAnchorElement>;
 };
 
 export default function MagneticButton({
@@ -20,12 +23,14 @@ export default function MagneticButton({
   cursorLabel,
   className = "",
   external,
+  onClick,
 }: Props) {
   const ref = useRef<HTMLAnchorElement>(null);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const springX = useSpring(x, { stiffness: 260, damping: 20, mass: 0.4 });
   const springY = useSpring(y, { stiffness: 260, damping: 20, mass: 0.4 });
+  const isCalendly = isCalendlyUrl(href);
 
   const handleMove = (e: React.MouseEvent) => {
     const el = ref.current;
@@ -40,6 +45,18 @@ export default function MagneticButton({
   const handleLeave = () => {
     x.set(0);
     y.set(0);
+  };
+
+  const handleClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    onClick?.(event);
+    if (event.defaultPrevented) return;
+    if (!isCalendly) return;
+    event.preventDefault();
+    if (!hasFunctionalConsent()) {
+      requestCalendlyConsent();
+      return;
+    }
+    openCalendly(href);
   };
 
   const base =
@@ -64,24 +81,30 @@ export default function MagneticButton({
     </motion.span>
   );
 
-  if (isAnchor) {
+  if (isCalendly || external) {
     return (
-      <a href={href} className="inline-block">
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-block rounded-full focus-ring"
+        onClick={handleClick}
+      >
         {content}
       </a>
     );
   }
 
-  if (external) {
+  if (isAnchor) {
     return (
-      <a href={href} target="_blank" rel="noopener noreferrer" className="inline-block">
+      <a href={href} className="inline-block rounded-full focus-ring" onClick={onClick}>
         {content}
       </a>
     );
   }
 
   return (
-    <Link href={href} className="inline-block">
+    <Link href={href} className="inline-block rounded-full focus-ring" onClick={onClick}>
       {content}
     </Link>
   );

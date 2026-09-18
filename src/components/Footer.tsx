@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ABOUT_PATH, BOOKING_URL, CONTACT_EMAIL, JTA_LOCATIONS, LINKEDIN_URL, PROGRESS_PATH, RESEARCH_PATH } from "@/lib/constants";
+import { ABOUT_PATH, CASE_STUDIES_PATH, CONTACT_EMAIL, COOKIE_POLICY_PATH, JTA_LOCATIONS, LINKEDIN_URL, NETWORKING_PATH, PROGRESS_PATH, RESEARCH_PATH } from "@/lib/constants";
+import BookingLink from "./BookingLink";
+import CookieSettingsLink from "./CookieSettingsLink";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -19,24 +21,27 @@ export default function Footer() {
 
           <div className="flex flex-col gap-3">
             <span className="mono-label text-[10px] text-ink/35">MENU</span>
+            <Link href="/" className="text-sm text-ink/60 hover:text-ink transition-colors focus-ring w-fit">
+              Home
+            </Link>
             <Link href={ABOUT_PATH} className="text-sm text-ink/60 hover:text-ink transition-colors focus-ring w-fit">
               About
             </Link>
             <Link href={RESEARCH_PATH} className="text-sm text-ink/60 hover:text-ink transition-colors focus-ring w-fit">
               Research
             </Link>
-            <Link href="/#services" className="text-sm text-ink/60 hover:text-ink transition-colors focus-ring w-fit">
-              Services
+            <Link href={CASE_STUDIES_PATH} className="text-sm text-ink/60 hover:text-ink transition-colors focus-ring w-fit">
+              Case Studies
             </Link>
-            <Link href="/#work" className="text-sm text-ink/60 hover:text-ink transition-colors focus-ring w-fit">
-              Work
+            <Link href={NETWORKING_PATH} className="text-sm text-ink/60 hover:text-ink transition-colors focus-ring w-fit">
+              Networking
             </Link>
             <Link href={PROGRESS_PATH} className="text-sm text-ink/60 hover:text-ink transition-colors focus-ring w-fit">
               Progress
             </Link>
-            <a href={BOOKING_URL.startsWith("#") ? `/${BOOKING_URL}` : BOOKING_URL} className="text-sm text-ink/60 hover:text-ink transition-colors focus-ring w-fit">
+            <BookingLink className="text-sm text-ink/60 hover:text-ink transition-colors focus-ring w-fit">
               Book a Consultation
-            </a>
+            </BookingLink>
           </div>
 
           <div className="flex flex-col gap-3">
@@ -73,7 +78,10 @@ export default function Footer() {
 
           <div className="flex flex-col gap-3">
             <span className="mono-label text-[10px] text-ink/35">LEGAL</span>
-            <span className="text-sm text-ink/40">Privacy Policy</span>
+            <Link href={COOKIE_POLICY_PATH} className="text-sm text-ink/60 hover:text-ink transition-colors focus-ring w-fit">
+              Cookie Policy
+            </Link>
+            <CookieSettingsLink className="text-sm text-ink/60 hover:text-ink transition-colors focus-ring w-fit text-left" />
             <span className="text-sm text-ink/40">Terms</span>
           </div>
         </div>

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { BOOKING_URL, USE_CASES } from "@/lib/constants";
+import { CONSULTATION_ANCHOR, USE_CASES } from "@/lib/constants";
 import SectionHeading from "./SectionHeading";
 import MagneticButton from "./MagneticButton";
 
@@ -27,8 +27,8 @@ export default function UseCaseExplorer() {
                   aria-pressed={isActive}
                   className={`text-left px-5 py-4 rounded-xl border transition-all duration-300 focus-ring flex items-center gap-4 ${
                     isActive
-                      ? "border-emerald/50 bg-surface-raised"
-                      : "border-transparent hover:border-emerald/20 hover:bg-surface-raised/40"
+                      ? "border-emerald/50 raised-panel"
+                      : "border-transparent hover:border-emerald/20 raised-panel-hover"
                   }`}
                 >
                   <span
@@ -44,7 +44,7 @@ export default function UseCaseExplorer() {
             })}
           </div>
 
-          <div className="rounded-2xl border border-emerald/15 bg-surface-raised/60 p-8 md:p-10 min-h-[280px] flex flex-col justify-between gap-8">
+          <div className="rounded-2xl border border-emerald/15 raised-panel raised-panel-60 p-8 md:p-10 min-h-[280px] flex flex-col justify-between gap-8">
             <AnimatePresence mode="wait">
               <motion.div
                 key={active.key}
@@ -59,7 +59,7 @@ export default function UseCaseExplorer() {
               </motion.div>
             </AnimatePresence>
             <div>
-              <MagneticButton href={BOOKING_URL} variant="primary" cursorLabel="BOOK">
+              <MagneticButton href={CONSULTATION_ANCHOR} variant="primary" cursorLabel="BOOK">
                 {active.cta}
               </MagneticButton>
             </div>

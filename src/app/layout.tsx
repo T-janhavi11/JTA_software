@@ -7,6 +7,8 @@ import MotionProvider from "@/components/MotionProvider";
 import ThemeScript from "@/components/ThemeScript";
 import ThemeToggle from "@/components/ThemeToggle";
 import PageAtmosphere from "@/components/PageAtmosphere";
+import CalendlyLoader from "@/components/CalendlyLoader";
+import CookieConsent from "@/components/CookieConsent";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 
@@ -71,9 +73,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${montserrat.variable} ${jetbrainsMono.variable} h-full`} suppressHydrationWarning>
       <body className="min-h-full flex flex-col bg-surface text-ink">
         <ThemeScript />
+        <CalendlyLoader />
         <MotionProvider>
           <PageAtmosphere />
-          <div className="relative z-10 flex min-h-full flex-1 flex-col">
+          <div data-jta-app className="relative z-10 flex min-h-full flex-1 flex-col">
             <ScrollProgress />
             <CustomCursor />
             <ThemeToggle />
@@ -81,6 +84,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             {children}
             <Footer />
           </div>
+          <CookieConsent />
         </MotionProvider>
       </body>
     </html>

@@ -89,7 +89,7 @@ export default function ResearchPage() {
         </div>
       </section>
 
-      <section className="relative pb-20 md:pb-28">
+      <section id="publications" className="relative pb-20 md:pb-28">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5 items-stretch">
             {RESEARCH.papers.map((paper, i) => (
@@ -97,7 +97,7 @@ export default function ResearchPage() {
             ))}
           </div>
           <div className="mt-12 md:mt-16">
-            <MagneticButton href={BOOKING_URL.startsWith("#") ? `/${BOOKING_URL}` : BOOKING_URL} variant="primary" cursorLabel="BOOK">
+            <MagneticButton href={BOOKING_URL} variant="primary" cursorLabel="BOOK">
               Book a Consultation
             </MagneticButton>
           </div>

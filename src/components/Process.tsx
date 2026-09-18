@@ -56,7 +56,7 @@ export default function Process() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-5 border-t border-emerald/10 pt-10">
+        <div id="timelines" data-nav-section className="flex flex-col gap-5 border-t border-emerald/10 pt-10">
           <span className="mono-label text-ink/45 text-[11px]">Indicative project ranges</span>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
             {PROJECT_RANGES.map((item, i) => (

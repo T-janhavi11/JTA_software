@@ -7,7 +7,6 @@ import SectionHeading from "./SectionHeading";
 import MagneticButton from "./MagneticButton";
 
 export default function Experience() {
-  const bookingHref = BOOKING_URL.startsWith("#") ? `/${BOOKING_URL}` : BOOKING_URL;
   const { experience } = PROGRESS;
 
   return (
@@ -44,7 +43,7 @@ export default function Experience() {
           >
             Explore our research
           </Link>
-          <MagneticButton href={bookingHref} variant="primary" cursorLabel="BOOK">
+          <MagneticButton href={BOOKING_URL} variant="primary" cursorLabel="BOOK">
             Book a Consultation
           </MagneticButton>
         </div>

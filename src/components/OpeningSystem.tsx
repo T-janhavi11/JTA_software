@@ -288,7 +288,15 @@ export default function OpeningSystem({ onSettled }: { onSettled?: () => void })
             width={1200}
             height={1049}
             priority
-            className="h-full w-auto max-w-none"
+            className="logo-theme-light h-full w-auto max-w-none"
+          />
+          <Image
+            src="/jta-logo-on-dark.png"
+            alt=""
+            width={1200}
+            height={1049}
+            priority
+            className="logo-theme-dark absolute inset-0 h-full w-auto max-w-none"
           />
           <LogoSignals active={logoShown} reducedMotion={reducedMotion} />
         </div>

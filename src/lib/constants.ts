@@ -1,9 +1,9 @@
 // Central configuration for external links and contact details.
-// Swap BOOKING_URL / LEXAVANT_URL for real destinations when available —
-// every CTA in the site already falls back to the on-page consultation
-// section if these are left as "#consultation".
-export const BOOKING_URL = "#consultation";
-export const LEXAVANT_URL = BOOKING_URL;
+export const BOOKING_URL = "https://calendly.com/director-jtasoftware/30min";
+export const CALENDLY_CSS = "https://assets.calendly.com/assets/external/widget.css";
+export const CALENDLY_JS = "https://assets.calendly.com/assets/external/widget.js";
+export const CONSULTATION_ANCHOR = "#consultation";
+export const LEXAVANT_URL = CONSULTATION_ANCHOR;
 export const CONTACT_EMAIL = "director@jtasoftware.ai";
 export const LINKEDIN_URL = "#";
 
@@ -57,14 +57,72 @@ export function mapPoint(lon: number, lat: number) {
   };
 }
 
-export const NAV_LINKS = [
-  { label: "About", href: "/aboutus" },
-  { label: "Research", href: "/research" },
-  { label: "Services", href: "#services" },
-  { label: "Solutions", href: "#solutions" },
-  { label: "Work", href: "#work" },
-  { label: "Progress", href: "/progress" },
+export const NAV_ITEMS = [
+  {
+    key: "home",
+    label: "Home",
+    href: "/",
+    children: [
+      { label: "Overview", href: "/#hero" },
+      { label: "Services", href: "/#services" },
+      { label: "Solutions", href: "/#solutions" },
+      { label: "Selected Work", href: "/#work" },
+    ],
+  },
+  {
+    key: "about",
+    label: "About",
+    href: "/aboutus",
+    children: [
+      { label: "About JTA", href: "/aboutus#about-jta" },
+      { label: "What We Do", href: "/aboutus#what-we-do" },
+      { label: "Founder", href: "/aboutus#founder" },
+      { label: "Our Locations", href: "/aboutus#locations" },
+    ],
+  },
+  {
+    key: "research",
+    label: "Research",
+    href: "/research",
+    children: [{ label: "Publications", href: "/research#publications" }],
+  },
+  {
+    key: "case-studies",
+    label: "Case Studies",
+    href: "/case-studies",
+    children: [
+      { label: "AI in Practice", href: "/case-studies#ai-in-practice" },
+      { label: "Customer Experience", href: "/case-studies#customer-experience" },
+      { label: "Knowledge Systems", href: "/case-studies#knowledge-systems" },
+      { label: "Product Innovation", href: "/case-studies#product-innovation" },
+      { label: "Manufacturing AI", href: "/case-studies#manufacturing-ai" },
+      { label: "Developer Productivity", href: "/case-studies#developer-productivity" },
+    ],
+  },
+  {
+    key: "networking",
+    label: "Networking",
+    href: "/networking",
+    children: [
+      { label: "Join Our Events", href: "/networking#join-our-events" },
+      { label: "What Happens at JTA Events", href: "/networking#what-happens" },
+      { label: "Upcoming Events", href: "/networking#upcoming-events" },
+    ],
+  },
+  {
+    key: "progress",
+    label: "Progress",
+    href: "/progress",
+    children: [
+      { label: "Ways to Work", href: "/progress#ways-to-work" },
+      { label: "Our Process", href: "/progress#process" },
+      { label: "Indicative Timelines", href: "/progress#timelines" },
+      { label: "Experience Behind JTA", href: "/progress#experience" },
+    ],
+  },
 ] as const;
+
+export const NAV_LINKS = NAV_ITEMS.map(({ label, href }) => ({ label, href }));
 
 export const SECTION_IDS = [
   "hero",
@@ -305,7 +363,7 @@ export const CLIENT_EXAMPLES = [
     impact:
       "Less time spent compiling figures; the team reviews and acts on reports rather than assembling them.",
     cta: "Discuss a Private Automation",
-    href: BOOKING_URL,
+    href: CONSULTATION_ANCHOR,
   },
 ] as const;
 
@@ -399,6 +457,9 @@ export const BUDGET_RANGES = [
 export const ABOUT_PATH = "/aboutus";
 export const RESEARCH_PATH = "/research";
 export const PROGRESS_PATH = "/progress";
+export const NETWORKING_PATH = "/networking";
+export const CASE_STUDIES_PATH = "/case-studies";
+export const COOKIE_POLICY_PATH = "/cookie-policy";
 
 export const PROGRESS = {
   eyebrow: "01 / HOW WE WORK",
@@ -581,6 +642,263 @@ export const RESEARCH = {
         "A quantitative study of crop production, temperature fluctuations and agricultural efficiency across Maharashtra.",
       tags: ["Agricultural AI", "Climate Analytics", "Data Visualisation", "Sustainability"],
       href: "https://doi.org/10.69888/FTSCS.2024.000192",
+    },
+  ],
+} as const;
+
+export const NETWORKING = {
+  eyebrow: "NETWORKING EVENTS",
+  title: "Join our events.",
+  intro:
+    "JTA Software brings together founders, researchers, engineers and industry professionals to explore how AI and emerging technologies are being applied in the real world. Our sessions focus on practical learning, honest implementation experiences and meaningful professional connections.",
+  visualCaption: "Illustrative session layout. Platform marks are for design only and do not imply sponsorship or partnership.",
+  formatsEyebrow: "01 / FORMATS",
+  formatsTitle: "What happens at JTA events",
+  formats: [
+    {
+      number: "01",
+      title: "Implementation Workshops",
+      copy: "Hands-on sessions exploring how AI agents, RAG systems, automation workflows and intelligent applications can move from an idea to a working implementation.",
+    },
+    {
+      number: "02",
+      title: "AI in Industry Roundtables",
+      copy: "Focused conversations with professionals examining how AI and technology have changed a process, product or decision-making workflow inside their organisation.",
+    },
+    {
+      number: "03",
+      title: "Founder and Builder Sessions",
+      copy: "Practical discussions for founders and technical teams working through product strategy, architecture, AI integration and responsible scaling.",
+    },
+    {
+      number: "04",
+      title: "Applied Case Study Discussions",
+      copy: "Clear breakdowns of real implementations—the original problem, the technology selected, how it was integrated and the measurable lessons that followed.",
+    },
+  ],
+  exchangeEyebrow: "02 / APPROACH",
+  exchangeTitle: "Designed for practical exchange.",
+  exchangeCopy:
+    "These are small, focused sessions created for people who want to understand what actually works. Expect technical demonstrations, implementation lessons, open questions and opportunities to meet others building with AI.",
+  topics: [
+    "AI Agents",
+    "Agentic Workflows",
+    "RAG",
+    "Workflow Automation",
+    "AI in Manufacturing",
+    "Computer Vision",
+    "AI Product Development",
+    "Applied Research",
+  ],
+  upcomingEyebrow: "03 / UPCOMING",
+  upcomingTitle: "New events coming up.",
+  upcomingCopy:
+    "We are preparing our next series of workshops, roundtables and practical AI sessions. Event dates and registration details will be announced here soon.",
+} as const;
+
+export const COOKIE_CONSENT = {
+  bannerTitle: "Cookie preferences",
+  bannerCopy:
+    "We use necessary cookies to run this site. Optional cookies stay off until you choose them. Functional cookies enable the Calendly booking widget. Analytics cookies are reserved for measurement scripts — none are installed today.",
+  acceptAll: "Accept All",
+  rejectOptional: "Reject Optional",
+  manageSettings: "Manage Settings",
+  savePreferences: "Save Preferences",
+  closeSettings: "Close settings",
+  policyLink: "Cookie Policy",
+  settingsLink: "Cookie Settings",
+  necessaryTitle: "Necessary",
+  necessaryCopy:
+    "Required for core site behaviour such as remembering your theme, storing these cookie choices, and keeping pages working. These cannot be switched off.",
+  functionalTitle: "Functional",
+  functionalCopy:
+    "Enables third-party functionality, including the embedded Calendly booking widget used by Book a Consultation.",
+  analyticsTitle: "Analytics",
+  analyticsCopy:
+    "Would allow optional measurement scripts if they are added later. No analytics service is installed on this site at present.",
+  alwaysOn: "Always on",
+  calendlyTitle: "Functional cookies needed",
+  calendlyCopy:
+    "The Calendly booking widget uses functional cookies. Enable them to open the scheduler here, or cancel to stay on this page.",
+  enableContinue: "Enable and Continue",
+  cancel: "Cancel",
+} as const;
+
+export const COOKIE_POLICY = {
+  eyebrow: "01 / COOKIE POLICY",
+  title: "How cookies are used on this site.",
+  intro:
+    "This page explains the cookie categories used by the JTA Software website, why each exists, and how you can change your choices. It is an informational description of current site behaviour, not a legal certification or a guarantee of regulatory compliance.",
+  changeCopy:
+    "You can review, change or withdraw optional consent at any time through Cookie Settings in the footer. Your selection is stored in your browser so the banner does not return on every visit.",
+  thirdPartyCopy:
+    "If you enable Functional cookies, third-party services such as Calendly may set their own cookies and process data under their own policies. JTA Software does not control those third-party cookies.",
+  categories: [
+    {
+      key: "necessary",
+      title: "Necessary",
+      copy: "These cookies (and similar local storage) keep the site usable. They remember your light or dark theme and store the cookie preferences you have already given. The site cannot function as intended without them, so they are always on.",
+    },
+    {
+      key: "functional",
+      title: "Functional",
+      copy: "Functional cookies enable optional third-party features. On this site they control the Calendly scheduling widget used by Book a Consultation. They stay off until you accept all cookies, enable Functional cookies in settings, or choose Enable and Continue when booking. Calendly scripts load only after this consent is given.",
+    },
+    {
+      key: "analytics",
+      title: "Analytics",
+      copy: "This category is reserved for optional measurement scripts. No analytics service is installed today, and turning this category on does not add one. If analytics is introduced later, it would load only with this consent.",
+    },
+  ],
+} as const;
+
+export const CASE_STUDIES = {
+  eyebrow: "CASE STUDIES / AI IN PRACTICE",
+  heading: "How AI creates measurable change.",
+  intro:
+    "A research-led collection of real-world AI implementations across customer service, financial services, life sciences, education, manufacturing and software engineering. Each case study examines the original challenge, the system that was built, the publicly disclosed technology and the resulting business impact.",
+  disclosure:
+    "These independent industry examples are presented for learning and analysis. The organisations featured are not JTA Software clients unless explicitly stated otherwise.",
+  closeHeading: "What could AI change in your organisation?",
+  closeCopy:
+    "The strongest AI implementations begin with a clear operational problem, reliable information and a realistic integration plan. JTA Software helps businesses identify where AI can create practical value and build the systems needed to deliver it.",
+  cases: [
+    {
+      id: "customer-experience",
+      number: "01",
+      company: "Klarna",
+      industry: "Financial technology and e-commerce",
+      useCase: "AI customer-service assistant",
+      impact: "Resolution time reduced from 11 minutes to under 2 minutes",
+      challenge:
+        "Klarna needed to provide fast, consistent and multilingual customer support across a large international customer base while managing repetitive enquiries at scale.",
+      builtLabel: "What they built",
+      built:
+        "An AI assistant capable of supporting customer-service conversations and helping with tasks such as refunds, returns and payment-related enquiries.",
+      technology:
+        "OpenAI-powered conversational AI integrated into Klarna’s customer-service operations.",
+      techTags: ["OpenAI", "Conversational AI"],
+      how:
+        "The assistant interprets customer questions, provides relevant responses and supports common service workflows across multiple languages and markets.",
+      businessImpact:
+        "Klarna reported that the assistant handled 2.3 million conversations in its first month, representing two-thirds of its customer-service chats. Repeat enquiries fell by 25%, and average resolution time decreased from 11 minutes to under 2 minutes.",
+      demonstrates:
+        "Customer-service AI can create meaningful operational value when it is connected to real business workflows rather than functioning as a standalone chatbot.",
+      sourceLabel: "OpenAI — Klarna",
+      source: "https://openai.com/index/klarna/",
+    },
+    {
+      id: "knowledge-systems",
+      number: "02",
+      company: "Morgan Stanley",
+      industry: "Financial services",
+      useCase: "Secure knowledge retrieval and meeting intelligence",
+      impact: "More than 98% adoption among adviser teams",
+      challenge:
+        "Financial advisers needed a faster way to retrieve reliable information from a large internal knowledge base while maintaining strong quality, privacy and compliance controls.",
+      builtLabel: "What they built",
+      built:
+        "AI @ Morgan Stanley Assistant for internal knowledge retrieval and AI @ Morgan Stanley Debrief for producing meeting notes, action items and draft follow-ups.",
+      technology:
+        "GPT-4, retrieval across approximately 100,000 documents, Whisper, evaluation pipelines, Zoom-recording workflows and CRM integration.",
+      techTags: ["GPT-4", "Retrieval", "Whisper", "Evaluation pipelines", "Zoom", "CRM"],
+      how: "The Assistant retrieves answers from approved internal material. Debrief processes meeting recordings with client consent, prepares structured outputs and sends draft information into existing adviser workflows for human review.",
+      businessImpact:
+        "More than 98% of adviser teams reportedly adopted the tools. Access to relevant documents increased from 20% to 80%, while certain client follow-ups that previously took days could be completed within hours.",
+      demonstrates:
+        "RAG systems in regulated industries require trusted source material, repeatable evaluations, privacy controls and human approval—not only a capable language model.",
+      sourceLabel: "OpenAI — Morgan Stanley",
+      source: "https://openai.com/index/morgan-stanley/",
+    },
+    {
+      id: "ai-in-practice",
+      number: "03",
+      company: "Moderna",
+      industry: "Life sciences",
+      useCase: "Company-wide AI workflow platform",
+      impact: "750 custom GPTs created within two months",
+      challenge:
+        "Moderna wanted to increase employee capacity across research, clinical development, legal, manufacturing and corporate operations without treating AI as an isolated experiment.",
+      builtLabel: "What they built",
+      built:
+        "An internal AI environment beginning with mChat and expanding into ChatGPT Enterprise and specialised GPTs such as Dose ID, Contract Companion and Policy Bot.",
+      technology: "OpenAI API, mChat, ChatGPT Enterprise, custom GPTs and advanced data-analysis functionality.",
+      techTags: ["OpenAI API", "mChat", "ChatGPT Enterprise", "Custom GPTs"],
+      how: "Teams create task-specific assistants for analysing clinical information, summarising contracts, retrieving internal policies and translating technical information for different audiences. High-impact outputs remain subject to human review.",
+      businessImpact:
+        "More than 80% of employees adopted mChat. Within two months of the ChatGPT Enterprise rollout, employees had created 750 GPTs, and 40% of weekly active users had built their own GPT.",
+      demonstrates:
+        "Enterprise AI adoption depends as much on training, change management and employee ownership as it does on model capability.",
+      sourceLabel: "OpenAI — Moderna",
+      source: "https://openai.com/index/moderna/",
+    },
+    {
+      id: "product-innovation",
+      number: "04",
+      company: "Duolingo",
+      industry: "Education technology",
+      useCase: "Generative AI inside a consumer learning product",
+      impact: "AI became part of a premium product experience",
+      challenge:
+        "Language learners needed more opportunities to practise realistic conversations and receive contextual feedback without requiring a live tutor for every interaction.",
+      builtLabel: "What they built",
+      built: "Duolingo Max features including AI-powered Roleplay and conversational learning experiences.",
+      technology:
+        "GPT-4, guided scenarios, personalised feedback, human curriculum review and user-reporting mechanisms.",
+      techTags: ["GPT-4", "Guided scenarios", "Curriculum review"],
+      how: "Learners interact with AI characters in guided real-world situations. The system responds dynamically and provides feedback on accuracy and complexity, while curriculum experts design scenarios and review generated content.",
+      businessImpact:
+        "Duolingo turned generative AI into a customer-facing premium feature rather than limiting it to internal productivity. The experience is available across multiple languages and markets.",
+      demonstrates:
+        "AI can become part of the product itself when it is constrained by good experience design, domain expertise and continuous human evaluation.",
+      sourceLabel: "Duolingo Blog — Duolingo Max",
+      source: "https://blog.duolingo.com/duolingo-max/",
+    },
+    {
+      id: "manufacturing-ai",
+      number: "05",
+      company: "Audi",
+      industry: "Automotive manufacturing",
+      useCase: "AI-based weld quality control",
+      impact: "Approximately 1.5 million welds analysed per shift",
+      challenge:
+        "Traditional manual ultrasound checks examined only a sample of the thousands of spot welds used in vehicle production.",
+      builtLabel: "What they built",
+      built:
+        "An AI quality-control system that analyses manufacturing data from resistance spot-welding operations and highlights possible anomalies for employee review.",
+      technology:
+        "An AI anomaly-detection and production-quality pipeline. The complete technical infrastructure has not been publicly disclosed.",
+      techTags: ["Anomaly detection", "Production quality"],
+      how: "The system evaluates weld information at production scale and directs quality specialists towards possible anomalies requiring closer inspection.",
+      businessImpact:
+        "Audi reported analysing approximately 1.5 million spot welds across 300 vehicles per shift at its Neckarsulm site, allowing employees to focus their attention on potential anomalies.",
+      demonstrates:
+        "Manufacturing AI is especially valuable when it expands inspection coverage and helps specialists concentrate on the cases most likely to require expert judgement.",
+      sourceLabel: "Audi — weld quality control",
+      source:
+        "https://www.audi.com/en/press-releases/audi-begins-roll-out-of-artificial-intelligence-for-quality-control-of-spot-welds-15443",
+    },
+    {
+      id: "developer-productivity",
+      number: "06",
+      company: "Accenture and GitHub Copilot",
+      industry: "Software engineering",
+      useCase: "AI-assisted development",
+      impact: "84% increase in successful builds during the study",
+      challenge:
+        "Development teams spend significant time on repetitive code, information searches and routine implementation work that interrupts focus.",
+      builtLabel: "What they used",
+      built: "GitHub Copilot as an AI coding assistant inside normal software-development workflows.",
+      technology: "GitHub Copilot, developer IDE workflows, pull-request activity and CI/build telemetry.",
+      techTags: ["GitHub Copilot", "IDE workflows", "Pull requests", "CI telemetry"],
+      how: "Copilot suggests code in the development environment while developers remain responsible for reviewing, testing and approving what enters the codebase.",
+      businessImpact:
+        "GitHub’s Accenture study reported an 8.69% increase in pull requests, a 15% increase in pull-request merge rate and an 84% increase in successful builds among participating developers.",
+      demonstrates:
+        "AI coding tools create the most useful business evidence when their effect is measured through delivery and quality indicators rather than the volume of generated code alone.",
+      sourceLabel: "GitHub Blog — Copilot at Accenture",
+      source:
+        "https://github.blog/news-insights/research/research-quantifying-github-copilots-impact-in-the-enterprise-with-accenture/",
     },
   ],
 } as const;

@@ -33,7 +33,7 @@ export default function SelectedProof() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.45, delay: i * 0.08 }}
-                className="flex flex-col gap-4 rounded-xl border border-emerald/12 bg-surface-raised/40 p-6"
+                className="flex flex-col gap-4 rounded-xl border border-emerald/12 raised-panel raised-panel-40 p-6"
               >
                 <div className="flex items-center justify-between gap-3">
                   <h3 className="text-lg font-bold text-ink">{client.name}</h3>

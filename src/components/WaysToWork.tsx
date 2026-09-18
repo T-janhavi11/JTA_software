@@ -6,8 +6,6 @@ import SectionHeading from "./SectionHeading";
 import MagneticButton from "./MagneticButton";
 
 export default function WaysToWork() {
-  const bookingHref = BOOKING_URL.startsWith("#") ? `/${BOOKING_URL}` : BOOKING_URL;
-
   return (
     <section id="ways-to-work" className="relative py-24 md:py-32 border-t border-emerald/10">
       <div className="mx-auto max-w-7xl px-5 md:px-8 flex flex-col gap-14">
@@ -26,7 +24,7 @@ export default function WaysToWork() {
               <span className="section-num text-sm">0{i + 1}</span>
               <h3 className="text-xl font-bold text-ink">{way.title}</h3>
               <p className="text-sm font-light text-ink/60 leading-relaxed flex-1">{way.description}</p>
-              <MagneticButton href={bookingHref} variant="ghost" cursorLabel="BOOK" className="!py-2.5 !px-5 !text-[11px] w-fit">
+              <MagneticButton href={BOOKING_URL} variant="ghost" cursorLabel="BOOK" className="!py-2.5 !px-5 !text-[11px] w-fit">
                 Book a Consultation
               </MagneticButton>
             </motion.div>

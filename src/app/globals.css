@@ -57,8 +57,20 @@ html {
   background: var(--surface);
 }
 
-section[id] {
+section[id],
+[data-nav-section] {
   scroll-margin-top: 88px;
+}
+
+.nav-dropdown {
+  background: #ffffff;
+  border: 1px solid color-mix(in srgb, var(--emerald) 28%, transparent);
+  box-shadow: 0 12px 28px rgba(21, 24, 32, 0.08);
+}
+
+:root[data-theme="dark"] .nav-dropdown {
+  background: var(--surface-raised);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.38);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -89,6 +101,54 @@ h1, h2, h3, h4 {
 ::selection {
   background: var(--emerald);
   color: var(--ivory);
+}
+
+/* Hero wordmark: dark fills on light, emeraldy-white fills on dark */
+.logo-theme-dark {
+  opacity: 0;
+}
+
+:root[data-theme="dark"] .logo-theme-light {
+  opacity: 0;
+}
+
+:root[data-theme="dark"] .logo-theme-dark {
+  opacity: 1;
+}
+
+.raised-panel {
+  background: #ffffff;
+}
+
+.raised-panel-hover:hover {
+  background: #ffffff;
+}
+
+:root[data-theme="dark"] .raised-panel {
+  background: var(--surface-raised);
+}
+
+:root[data-theme="dark"] .raised-panel-60 {
+  background: color-mix(in srgb, var(--surface-raised) 60%, transparent);
+}
+
+:root[data-theme="dark"] .raised-panel-40 {
+  background: color-mix(in srgb, var(--surface-raised) 40%, transparent);
+}
+
+:root[data-theme="dark"] .raised-panel-hover:hover {
+  background: color-mix(in srgb, var(--surface-raised) 40%, transparent);
+}
+
+.cookie-card {
+  background: #ffffff;
+  color: var(--obsidian);
+}
+
+:root[data-theme="dark"] .cookie-card {
+  background: var(--surface-raised);
+  color: var(--ink);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
 }
 
 /* ---------- light-theme-only heading polish ---------- */
@@ -242,12 +302,27 @@ html.has-custom-cursor * {
   }
 }
 
+@keyframes jta-live-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.meeting-live-dot {
+  animation: jta-live-dot 1.8s ease-in-out infinite;
+}
+
 .map-marker-pulse {
   animation: jta-marker-pulse 2.9s ease-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .map-marker-pulse {
+  .map-marker-pulse,
+  .meeting-live-dot {
     animation: none;
   }
 }

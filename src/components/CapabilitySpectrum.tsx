@@ -53,7 +53,7 @@ export default function CapabilitySpectrum() {
             </div>
           </div>
 
-          <div className="min-h-[92px] flex items-center justify-center rounded-2xl border border-emerald/15 bg-surface-raised/60 px-6 py-8 md:px-10">
+          <div className="min-h-[92px] flex items-center justify-center rounded-2xl border border-emerald/15 raised-panel raised-panel-60 px-6 py-8 md:px-10">
             <AnimatePresence mode="wait">
               <motion.p
                 key={stage.key}

@@ -11,7 +11,7 @@ import LocationsMap from "./LocationsMap";
 export default function AboutPage() {
   return (
     <main className="flex-1">
-      <section className="relative pt-28 pb-16 md:pt-32 md:pb-20 min-[900px]:pt-28 min-[900px]:pb-16">
+      <section id="about-jta" className="relative pt-28 pb-16 md:pt-32 md:pb-20 min-[900px]:pt-28 min-[900px]:pb-16">
         <div className="mx-auto max-w-7xl px-5 md:px-8 flex flex-col gap-10 min-[900px]:grid min-[900px]:grid-cols-2 min-[900px]:items-center min-[900px]:gap-10 lg:gap-14">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -35,7 +35,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="relative py-20 md:py-28 border-t border-emerald/10">
+      <section id="what-we-do" className="relative py-20 md:py-28 border-t border-emerald/10">
         <div className="mx-auto max-w-7xl px-5 md:px-8 flex flex-col gap-12">
           <SectionHeading
             eyebrow={ABOUT.whatWeDo.eyebrow}
@@ -66,7 +66,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="relative py-20 md:py-28 border-t border-emerald/10">
+      <section id="founder" className="relative py-20 md:py-28 border-t border-emerald/10">
         <div className="mx-auto max-w-7xl px-5 md:px-8 flex flex-col gap-12">
           <SectionHeading eyebrow={ABOUT.founder.eyebrow} title={ABOUT.founder.title} />
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,18rem)_1fr] xl:grid-cols-[minmax(0,20rem)_1fr] gap-10 lg:gap-14 items-start">
@@ -116,16 +116,17 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="relative py-20 md:py-28 border-t border-emerald/10 bg-white text-obsidian">
+      <section id="locations" className="relative py-20 md:py-28 border-t border-emerald/10 bg-white text-obsidian">
         <div className="mx-auto max-w-7xl px-5 md:px-8 flex flex-col gap-10">
           <SectionHeading
             eyebrow={ABOUT.locations.eyebrow}
             title={ABOUT.locations.title}
             copy={ABOUT.locations.copy}
+            onLight
           />
           <LocationsMap />
           <div>
-            <MagneticButton href={BOOKING_URL.startsWith("#") ? `/${BOOKING_URL}` : BOOKING_URL} variant="primary" cursorLabel="BOOK">
+            <MagneticButton href={BOOKING_URL} variant="primary" cursorLabel="BOOK">
               Book a Consultation
             </MagneticButton>
           </div>
