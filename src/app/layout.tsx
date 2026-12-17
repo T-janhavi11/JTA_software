@@ -6,6 +6,7 @@ import ScrollProgress from "@/components/ScrollProgress";
 import MotionProvider from "@/components/MotionProvider";
 import ThemeScript from "@/components/ThemeScript";
 import ThemeToggle from "@/components/ThemeToggle";
+import ScrollBuddy from "@/components/fx/ScrollBuddy";
 import PageAtmosphere from "@/components/PageAtmosphere";
 import CalendlyLoader from "@/components/CalendlyLoader";
 import CookieConsent from "@/components/CookieConsent";
@@ -79,6 +80,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <div data-jta-app className="relative z-10 flex min-h-full flex-1 flex-col">
             <ScrollProgress />
             <CustomCursor />
+            <ScrollBuddy />
             <ThemeToggle />
             <Nav />
             {children}

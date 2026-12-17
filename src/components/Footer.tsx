@@ -1,8 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ABOUT_PATH, CASE_STUDIES_PATH, CONTACT_EMAIL, COOKIE_POLICY_PATH, JTA_LOCATIONS, LINKEDIN_URL, NETWORKING_PATH, PROGRESS_PATH, RESEARCH_PATH } from "@/lib/constants";
 import BookingLink from "./BookingLink";
 import CookieSettingsLink from "./CookieSettingsLink";
+import ThemeLogoIcon from "./ThemeLogoIcon";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -13,7 +13,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1.35fr_1fr] gap-10">
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-2">
-              <Image src="/jta-icon-128.png" alt="JTA Software" width={26} height={19} className="h-5 w-auto" />
+              <ThemeLogoIcon className="h-5" />
               <span className="font-mono text-xs tracking-[0.14em] text-ink">JTA SOFTWARE</span>
             </div>
             <p className="mono-label text-[11px] text-ink/45">AI, Automation &amp; Software</p>

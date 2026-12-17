@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { BOOKING_URL, NAV_ITEMS } from "@/lib/constants";
 import MagneticButton from "./MagneticButton";
+import ThemeLogoIcon from "./ThemeLogoIcon";
 
 type NavItem = (typeof NAV_ITEMS)[number];
 
@@ -162,8 +162,11 @@ export default function Nav() {
       />
       <div className="relative mx-auto max-w-7xl px-5 md:px-8">
         <div className="flex items-center justify-between h-[64px] md:h-[72px] gap-4">
-          <Link href="/" data-cursor="TOP" className="flex items-center gap-2 focus-ring rounded-sm shrink-0">
-            <Image src="/jta-icon-128.png" alt="JTA Software" width={28} height={20} className="h-6 w-auto" priority />
+          <Link href="/" data-cursor="TOP" className="group flex items-center gap-2 focus-ring rounded-sm shrink-0">
+            <ThemeLogoIcon
+              className="h-6 transition-transform duration-300 ease-out group-hover:scale-110 group-hover:-rotate-3"
+              priority
+            />
             <span className="font-mono text-[13px] tracking-[0.14em] text-ink hidden sm:inline lg:hidden xl:inline">
               JTA SOFTWARE
             </span>
@@ -231,7 +234,7 @@ export default function Nav() {
             className="fixed inset-0 z-50 bg-surface lg:hidden flex flex-col"
           >
             <div className="flex items-center justify-between h-[64px] px-5 shrink-0">
-              <Image src="/jta-icon-128.png" alt="JTA Software" width={28} height={20} className="h-6 w-auto" />
+              <ThemeLogoIcon className="h-6" />
               <button
                 onClick={() => setMenuOpen(false)}
                 className="focus-ring text-ink font-mono text-xs tracking-[0.18em] p-2"

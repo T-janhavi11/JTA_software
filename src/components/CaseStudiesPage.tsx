@@ -4,6 +4,9 @@ import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { BOOKING_URL, CASE_STUDIES } from "@/lib/constants";
 import MagneticButton from "./MagneticButton";
+import AnimatedLogoMark from "./fx/AnimatedLogoMark";
+import MascotStage from "./fx/MascotStage";
+import KineticCube from "./fx/KineticCube";
 
 type CaseStudy = (typeof CASE_STUDIES.cases)[number];
 
@@ -63,28 +66,50 @@ export default function CaseStudiesPage() {
   return (
     <main className="flex-1">
       <section className="relative pt-28 pb-12 md:pt-32 md:pb-16">
-        <div className="mx-auto max-w-7xl px-5 md:px-8">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-5 md:px-8 lg:grid-cols-12">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-col gap-5 max-w-3xl"
+            className="flex max-w-3xl flex-col gap-5 lg:col-span-7"
           >
             <span className="heading-accent" aria-hidden="true" />
             <span className="mono-label section-num">{CASE_STUDIES.eyebrow}</span>
-            <h1 className="text-4xl sm:text-5xl md:text-[3.25rem] font-extrabold leading-[1.08] text-ink">
+            <h1 className="text-4xl font-extrabold leading-[1.08] text-ink sm:text-5xl md:text-[3.25rem]">
               {CASE_STUDIES.heading}
             </h1>
-            <p className="text-base md:text-lg font-light text-ink/70 leading-relaxed">{CASE_STUDIES.intro}</p>
-            <p className="text-sm font-light text-ink/55 leading-relaxed border-l-2 border-emerald/35 pl-4">
+            <p className="text-base font-light leading-relaxed text-ink/70 md:text-lg">{CASE_STUDIES.intro}</p>
+            <p className="border-l-2 border-emerald/35 pl-4 text-sm font-light leading-relaxed text-ink/55">
               {CASE_STUDIES.disclosure}
             </p>
+          </motion.div>
+
+          {/* Right: Animated JTA Logo + Production AI breakdown card */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            className="flex flex-col items-center gap-5 rounded-3xl border border-emerald/20 raised-panel raised-panel-60 p-7 lg:col-span-5"
+          >
+            <AnimatedLogoMark className="w-[9.5rem]" />
+            <div className="grid w-full grid-cols-3 gap-2 border-t border-emerald/12 pt-4 text-center">
+              {[
+                { num: "06", label: "Studies" },
+                { num: "6", label: "Sectors" },
+                { num: "100%", label: "Real AI" },
+              ].map((s) => (
+                <div key={s.label} className="flex flex-col gap-0.5">
+                  <span className="font-mono text-base font-bold text-orange">{s.num}</span>
+                  <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-ink/55">{s.label}</span>
+                </div>
+              ))}
+            </div>
           </motion.div>
         </div>
       </section>
 
       <section className="relative pb-20 md:pb-24">
-        <div className="mx-auto max-w-7xl px-5 md:px-8 flex flex-col gap-3">
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 md:px-8">
           {CASE_STUDIES.cases.map((item, index) => (
             <CaseStudyAccordion
               key={item.id}
@@ -100,16 +125,27 @@ export default function CaseStudiesPage() {
         </div>
       </section>
 
-      <section className="relative py-20 md:py-28 border-t border-emerald/10">
-        <div className="mx-auto max-w-3xl px-5 md:px-8 flex flex-col gap-6">
-          <h2 className="text-3xl sm:text-4xl md:text-[2.5rem] font-extrabold leading-[1.12] text-ink">
-            {CASE_STUDIES.closeHeading}
-          </h2>
-          <p className="text-base md:text-lg font-light text-ink/65 leading-relaxed">{CASE_STUDIES.closeCopy}</p>
-          <div>
-            <MagneticButton href={BOOKING_URL} variant="primary" cursorLabel="BOOK">
-              Book a Consultation
-            </MagneticButton>
+      {/* Contrast closing studio card with 3D JTA companion */}
+      <section className="relative overflow-hidden bg-surface-inverse py-20 text-ink-inverse md:py-24">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-5 md:grid-cols-12 md:px-8">
+          <div className="mx-auto w-44 md:col-span-4 md:w-52">
+            <MascotStage pose="orb" inverse />
+          </div>
+          <div className="flex flex-col gap-5 md:col-span-8">
+            <span className="mono-label text-[11px]" style={{ color: "#008F78" }}>
+              APPLY IT TO YOUR BUSINESS
+            </span>
+            <h2 className="text-3xl font-extrabold leading-[1.12] text-ink-inverse sm:text-4xl md:text-[2.5rem]">
+              {CASE_STUDIES.closeHeading}
+            </h2>
+            <p className="max-w-2xl text-base font-light leading-relaxed text-ink-inverse/70 md:text-lg">
+              {CASE_STUDIES.closeCopy}
+            </p>
+            <div className="pt-1">
+              <MagneticButton href={BOOKING_URL} variant="primary" cursorLabel="BOOK">
+                Book a Consultation
+              </MagneticButton>
+            </div>
           </div>
         </div>
       </section>
@@ -136,10 +172,12 @@ function CaseStudyAccordion({
     <article
       id={item.id}
       data-nav-section
-      className={`rounded-2xl border transition-colors duration-300 raised-panel ${
-        open ? "border-emerald/45" : "border-emerald/18"
+      className={`relative overflow-hidden rounded-2xl border transition-all duration-300 raised-panel ${
+        open ? "border-emerald/45 shadow-[0_14px_34px_rgba(21,24,32,0.06)]" : "border-emerald/18 hover:border-emerald/35"
       }`}
     >
+      {open && <span className="pointer-events-none absolute inset-y-3 left-0 w-1 rounded-r-full bg-orange" aria-hidden />}
+
       <h2>
         <button
           ref={buttonRef}
@@ -150,21 +188,23 @@ function CaseStudyAccordion({
           data-cursor="OPEN"
           onClick={onToggle}
           onKeyDown={onKeyDown}
-          className="w-full text-left px-5 py-5 md:px-7 md:py-6 focus-ring rounded-2xl"
+          className="w-full rounded-2xl px-5 py-5 text-left focus-ring md:px-7 md:py-6"
         >
           <span className="flex items-start gap-4">
-            <span className={`mono-label text-[11px] pt-0.5 ${open ? "text-orange" : "text-emerald"}`}>
+            <span className={`mono-label pt-0.5 text-[11px] ${open ? "text-orange" : "text-emerald"}`}>
               {item.number}
             </span>
-            <span className="min-w-0 flex-1 grid grid-cols-1 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)_minmax(0,1.1fr)_minmax(0,1.3fr)] gap-1.5 md:gap-5">
-              <span className="text-lg md:text-xl font-extrabold text-ink leading-snug">{item.company}</span>
-              <span className="mono-label text-[11px] text-emerald leading-relaxed">{item.industry}</span>
-              <span className="text-sm font-light text-ink/65 leading-relaxed">{item.useCase}</span>
-              <span className="text-sm font-light text-ink/80 leading-relaxed">{item.impact}</span>
+            <span className="grid min-w-0 flex-1 grid-cols-1 gap-1.5 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)_minmax(0,1.1fr)_minmax(0,1.3fr)] md:gap-5">
+              <span className="flex items-center gap-2 text-lg font-extrabold leading-snug text-ink md:text-xl">
+                {item.company}
+              </span>
+              <span className="mono-label text-[11px] leading-relaxed text-emerald">{item.industry}</span>
+              <span className="text-sm font-light leading-relaxed text-ink/65">{item.useCase}</span>
+              <span className="text-sm font-light leading-relaxed text-ink/80">{item.impact}</span>
             </span>
             <span
-              className={`font-mono text-lg text-emerald leading-none transition-transform duration-300 ${
-                open ? "rotate-45" : ""
+              className={`font-mono text-lg leading-none transition-transform duration-300 ${
+                open ? "rotate-45 text-orange" : "text-emerald"
               }`}
               aria-hidden="true"
             >
@@ -186,18 +226,19 @@ function CaseStudyAccordion({
             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
             className="overflow-hidden"
           >
-            <div className="px-5 pb-7 md:px-7 md:pb-8 md:pl-[4.75rem] flex flex-col gap-5 max-w-4xl">
+            <div className="flex max-w-4xl flex-col gap-5 px-5 pb-7 md:px-7 md:pb-8 md:pl-[4.75rem]">
               <Detail label="The challenge" body={item.challenge} />
               <Detail label={item.builtLabel} body={item.built} />
               <div className="flex flex-col gap-2">
                 <p className="mono-label text-[11px] text-emerald">Publicly disclosed technology</p>
-                <p className="text-sm md:text-base font-light text-ink/70 leading-relaxed">{item.technology}</p>
+                <p className="text-sm font-light leading-relaxed text-ink/70 md:text-base">{item.technology}</p>
                 <ul className="flex flex-wrap gap-1.5 pt-1">
                   {item.techTags.map((tag) => (
                     <li
                       key={tag}
-                      className="mono-label text-[10px] text-emerald rounded-full border border-emerald/30 px-2.5 py-0.5"
+                      className="mono-label flex items-center gap-1.5 rounded-full border border-emerald/30 px-2.5 py-0.5 text-[10px] text-emerald"
                     >
+                      <KineticCube variant="emerald" size={12} />
                       {tag}
                     </li>
                   ))}
@@ -211,7 +252,7 @@ function CaseStudyAccordion({
                 target="_blank"
                 rel="noopener noreferrer"
                 data-cursor="READ"
-                className="w-fit mono-label text-[11px] text-ink hover:text-emerald transition-colors focus-ring"
+                className="mono-label w-fit text-[11px] text-ink transition-colors hover:text-emerald focus-ring"
               >
                 Source: {item.sourceLabel}
                 <span className="ml-1.5 text-orange">↗</span>
@@ -228,7 +269,7 @@ function Detail({ label, body }: { label: string; body: string }) {
   return (
     <div className="flex flex-col gap-1.5">
       <p className="mono-label text-[11px] text-emerald">{label}</p>
-      <p className="text-sm md:text-base font-light text-ink/70 leading-relaxed">{body}</p>
+      <p className="text-sm font-light leading-relaxed text-ink/70 md:text-base">{body}</p>
     </div>
   );
 }

@@ -103,9 +103,15 @@ h1, h2, h3, h4 {
   color: var(--ivory);
 }
 
-/* Hero wordmark: dark fills on light, emeraldy-white fills on dark */
+/* Hero & nav/footer wordmarks: smooth crossfade between light and dark marks */
+.logo-theme-light {
+  opacity: 1;
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 .logo-theme-dark {
   opacity: 0;
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 :root[data-theme="dark"] .logo-theme-light {
